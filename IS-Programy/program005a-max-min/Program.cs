@@ -56,34 +56,58 @@ while(again.ToLower() == "a" )
     }
 
     // Jádro konkrétního algortimu 
+    // Jádro konkrétního algoritmu 
     int min = myRandNumbs[0];
     int max = myRandNumbs[0];
-    int posMax= 0;
-    int posMin = 0;
+    int RepeatMax = 0;
+    int RepeatMin = 0;
+    string posMaxAll = "";
+    string posMinAll = "";
 
     for (int i = 1; i < n; i++)
     {
-        if(myRandNumbs[i] > max)
+        if (myRandNumbs[i] > max)
         {
             max = myRandNumbs[i];
-            posMax = i;
         }
-
-        if(myRandNumbs[i] < min)
+        
+        if (myRandNumbs[i] < min)
         {
             min = myRandNumbs[i];
-            posMin = i;
         }
-    
     }
+
+    for (int i = 0; i < n; i++)
+    {
+        if (myRandNumbs[i] == max)
+        {
+            RepeatMax++;
+            posMaxAll += $"{i}; ";
+        }
+
+        if (myRandNumbs[i] == min)
+        {
+            RepeatMin++;
+            posMinAll += $"{i}; ";
+        }
+    }
+    
     Console.WriteLine();
     Console.WriteLine("=============================");
     Console.WriteLine($"Maximum: {max}");
-    Console.WriteLine($"Pozice prvního maxima: {posMax}");
-    Console.WriteLine($"Minimum: {min}");
-    Console.WriteLine($"Pozice prvního minima: {posMin}");
-    Console.WriteLine("=============================");
+    if (RepeatMax > 1)
+    {
+        Console.WriteLine($"Počet maximálních hodnot: {RepeatMax}");
+    }
+    Console.WriteLine($"Pozice všech maxim: {posMaxAll}");
 
+    Console.WriteLine($"Minimum: {min}");
+    if (RepeatMin > 1)
+    {
+        Console.WriteLine($"Počet minimálních hodnot: {RepeatMin}");
+    }
+    Console.WriteLine($"Pozice všech minim: {posMinAll}");
+    Console.WriteLine("=============================");
     if (max >= 3)
     {
         for(int i = 0; i < max; i++)
@@ -98,7 +122,8 @@ while(again.ToLower() == "a" )
         
             else
             {
-                //za domácí úkol
+                spaces = max - 1 - i;
+                stars = max - (2 * spaces);
             }
             for(int sp = 0; sp < spaces; sp++)
             {
