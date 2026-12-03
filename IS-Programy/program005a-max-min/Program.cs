@@ -91,7 +91,7 @@ while(again.ToLower() == "a" )
             posMinAll += $"{i}; ";
         }
     }
-    
+
     Console.WriteLine();
     Console.WriteLine("=============================");
     Console.WriteLine($"Maximum: {max}");
@@ -99,14 +99,14 @@ while(again.ToLower() == "a" )
     {
         Console.WriteLine($"Počet maximálních hodnot: {RepeatMax}");
     }
-    Console.WriteLine($"Pozice všech maxim: {posMaxAll}");
+    Console.WriteLine($"Pozice max. hodnot{posMaxAll}");
 
     Console.WriteLine($"Minimum: {min}");
     if (RepeatMin > 1)
     {
-        Console.WriteLine($"Počet minimálních hodnot: {RepeatMin}");
+        Console.WriteLine($"Počet min. hodnot{RepeatMin}");
     }
-    Console.WriteLine($"Pozice všech minim: {posMinAll}");
+    Console.WriteLine($"Pozice všech minim:{posMinAll}");
     Console.WriteLine("=============================");
     if (max >= 3)
     {
